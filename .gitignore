@@ -1,0 +1,15 @@
+# 離線安裝包（太大不推上 GitHub）
+ray_wheels/
+ray_wheels.tar
+ray_wheels.zip
+pyarrow_wheel/
+pyarrow_wheel.tar
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db

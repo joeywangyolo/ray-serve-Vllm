@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" version="29.6.1" pages="2">
+  <diagram id="solution-a-arch" name="Solution A Architecture">
+    <mxGraphModel dx="900" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user" value="User" style="shape=actor;whiteSpace=wrap;html=0;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="100" width="40" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="gw-box" value="Gateway (FastAPI) :8000" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;verticalAlign=top;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="100" y="30" width="550" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" value="Gateway&#xa;(HTTP 入口 + 轉發)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="120" y="70" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="autoscaler" value="AutoScaler&#xa;(調度 + LRU 驅逐)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="320" y="70" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="tracker" value="ResourceTracker&#xa;(記憶體帳本)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="520" y="70" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cm" value="ContainerManager&#xa;(Docker SDK)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="270" y="170" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="hc" value="HealthChecker" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="470" y="170" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="docker" value="Docker Engine" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f5f5f5;strokeColor=#999999;fontSize=12;fontStyle=1;verticalAlign=top;spacingTop=6;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="340" width="550" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="TinyLlama 1.1B&#xa;:8001 / mem_limit 8GB" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="130" y="390" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="Qwen 0.5B&#xa;:8002 / mem_limit 6GB" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="430" y="390" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="* 同一時間只存在一個容器 (預算 10GB &lt; 8+6=14GB)" style="text;html=0;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=11;fontColor=#CC0000;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="160" y="460" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="or-label" value="OR" style="text;html=0;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;fontColor=#CC0000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="395" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;rounded=1;" edge="1" parent="1" source="user" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;rounded=1;" edge="1" parent="1" source="gateway" target="autoscaler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;rounded=1;" edge="1" parent="1" source="autoscaler" target="tracker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=1;" edge="1" parent="1" source="autoscaler" target="cm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="exitX=1;exitY=1;entryX=0;entryY=0;rounded=1;dashed=1;" edge="1" parent="1" source="autoscaler" target="hc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Docker SDK" style="exitX=0.5;exitY=1;entryX=0.3;entryY=0;rounded=1;html=0;fontSize=9;strokeColor=#CC0000;strokeWidth=2;" edge="1" parent="1" source="cm" target="docker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="httpx" style="exitX=0;exitY=1;entryX=0.5;entryY=0;rounded=1;html=0;fontSize=9;strokeColor=#0066CC;strokeWidth=2;dashed=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="gateway" target="c1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="310" />
+              <mxPoint x="215" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="httpx" style="exitX=1;exitY=1;entryX=0.5;entryY=0;rounded=1;html=0;fontSize=9;strokeColor=#0066CC;strokeWidth=2;dashed=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="gateway" target="c2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="270" y="310" />
+              <mxPoint x="515" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="8b0aP0rRfAYa4ftY4OCh" name="第 2 页">
+    <mxGraphModel dx="1281" dy="588" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

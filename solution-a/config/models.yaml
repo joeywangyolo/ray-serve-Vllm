@@ -1,0 +1,23 @@
+models:
+  tinyllama:
+    name: "TinyLlama-1.1B-Chat"
+    hf_model: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+    max_model_len: 512
+    port: 8001
+    gpu_memory_mb: 8000  # Docker mem_limit: 8GB RAM（vLLM CPU 載入 1.1B 模型需要 ~6-8GB）
+    
+  qwen:
+    name: "Qwen2-0.5B"
+    hf_model: "Qwen/Qwen2-0.5B-Instruct"
+    max_model_len: 512
+    port: 8002
+    gpu_memory_mb: 6000  # Docker mem_limit: 6GB RAM（vLLM CPU 載入 0.5B 模型需要 ~4-6GB）
+
+autoscaling:
+  min_instances: 0  # 閒置時完全停止
+  idle_timeout_seconds: 300  # 5分鐘無請求後停止
+  health_check_interval: 10  # 每10秒檢查一次健康狀態
+  startup_timeout: 600  # 啟動超時時間（秒）- CPU 首次啟動需下載模型 + 暖機編譯
+  total_gpu_memory_mb: 10000  # RAM 預算總量 10GB（類比 GPU VRAM 總量）
+  # 註: tinyllama(8GB) + qwen(6GB) = 14GB > 10GB 預算，無法同時運行，強制觸發 LRU 驅逐
+  # Docker mem_limit 真實限制容器 RAM 上限，系統共 16GB RAM

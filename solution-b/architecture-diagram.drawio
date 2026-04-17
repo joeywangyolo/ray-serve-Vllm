@@ -1,0 +1,71 @@
+<mxfile host="app.diagrams.net" modified="2024-01-01T00:00:00.000Z" agent="5.0" etag="1" version="22.1.0" type="device">
+  <diagram id="solution-b-arch" name="Solution B Architecture">
+    <mxGraphModel dx="900" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="550" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="user" value="User" style="shape=actor;whiteSpace=wrap;html=0;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="160" width="40" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="docker-box" value="Docker Container (--memory=12g)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;verticalAlign=top;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="100" y="20" width="600" height="420" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ray-box" value="Ray Head Node (:8265 Dashboard)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;verticalAlign=top;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="120" y="60" width="560" height="360" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gateway" value="VLLMGateway&#xa;(HTTP 入口 :8000)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="110" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="manager" value="VLLMModelManager&#xa;(模型管理 + LRU + 推理)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="400" y="110" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="process-box" value="同一個 Python Process" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff;strokeColor=#999999;fontSize=11;fontStyle=2;verticalAlign=top;spacingTop=6;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="200" width="510" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="budget" value="記憶體帳本&#xa;allocated: 0 / 10000 MB" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="180" y="240" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="model-a" value="TinyLlama 1.1B&#xa;(vllm.LLM 物件)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="180" y="320" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="model-b" value="Qwen 0.5B&#xa;(vllm.LLM 物件)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="420" y="320" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="or-label" value="OR" style="text;html=0;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;fontColor=#CC0000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="355" y="325" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note" value="* 同 process 內的 Python 物件，無容器隔離" style="text;html=0;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=11;fontColor=#CC0000;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="200" y="380" width="340" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;rounded=1;" edge="1" parent="1" source="user" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="DeploymentHandle.remote()" style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;rounded=1;html=0;fontSize=9;" edge="1" parent="1" source="gateway" target="manager">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=1;" edge="1" parent="1" source="manager" target="process-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="del + gc.collect()" style="exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=1;html=0;fontSize=9;strokeColor=#CC0000;dashed=1;" edge="1" parent="1" source="budget" target="model-a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="vllm.LLM()" style="exitX=0.8;exitY=1;entryX=0.5;entryY=0;rounded=1;html=0;fontSize=9;strokeColor=#009900;dashed=1;" edge="1" parent="1" source="budget" target="model-b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

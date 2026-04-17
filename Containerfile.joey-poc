@@ -1,0 +1,14 @@
+FROM localhost/vllm/vllm-openai:v0.10.1.1
+
+# 複製離線 wheel 包（從外網機器下載好的）
+COPY ray_wheels/ /tmp/ray_wheels/
+
+# 用離線 wheel 安裝 Ray Serve + pyarrow（不連網路）
+RUN pip install --no-index --find-links /tmp/ray_wheels/ "ray[serve]" && \
+    pip install --no-index --find-links /tmp/ray_wheels/ pyarrow && \
+    python3 -c "import pyarrow; print(f'pyarrow {pyarrow.__version__} OK')" && \
+    python3 -c "import ray; print(f'ray {ray.__version__} OK')" && \
+    rm -rf /tmp/ray_wheels/
+
+ENTRYPOINT []
+CMD ["bash"]

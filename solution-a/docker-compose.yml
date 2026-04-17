@@ -1,0 +1,18 @@
+# Docker Compose配置 optional
+# 注意: 此文件僅用於文件參考
+
+version: '3.8'
+
+services:
+  gateway:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock  #允許容器管理Docker
+      - ./config:/app/config
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python src/main.py
+    
+# 注意：vLLM 由geteway 服務動態創建和銷毀，不需要在此配置
